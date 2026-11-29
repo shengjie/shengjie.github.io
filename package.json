@@ -1,0 +1,14 @@
+{
+  "name": "shengjie-dossier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal site: a CV you can interrogate. Tiny BM25 retrieval + WebLLM running in the browser.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test-retriever.mjs",
+    "serve": "node tools/serve.mjs",
+    "preview": "node tools/preview.mjs http://127.0.0.1:4173/ .preview",
+    "e2e": "node tools/e2e-model.mjs http://127.0.0.1:4173/"
+  }
+}
