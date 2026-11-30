@@ -13,7 +13,7 @@ window.KB = {
  },
  "stats": {
   "chunks": 20,
-  "words": 1044
+  "words": 1031
  },
  "boundaries": {
   "covers": [
@@ -251,7 +251,7 @@ window.KB = {
    "section": "experience",
    "title": "Plateforme de décision — API et modèle de domaine",
    "anchor": "role-dailymotion-decision-platform",
-   "text": "Dailymotion (Paris) — Ingénieur backend senior — Trust & Safety, 2020 — aujourd'hui. Conception de l'API et du modèle de domaine derrière les décisions de contenu et de compte : stockage des décisions, exécution des sanctions, recours, notifications et politique de strikes. Modélisation du cycle de vie des sanctions comme une machine à états, pour que recours, notifications et ré-exécution restent cohérents malgré les retries et les échecs partiels. API de décision servant jusqu'à 50 req/s avec une latence maximale observée de 10,4 ms par appel ; exécution idempotente avec une piste d'audit sur chaque action irréversible. Stack: Python 3.12, FastAPI, JSON-RPC, MySQL, Redis.",
+   "text": "Dailymotion (Paris) — Ingénieur backend senior — Trust & Safety, 2020 — aujourd'hui. Conception de l'API et du modèle de domaine derrière les décisions de contenu et de compte : stockage des décisions, exécution des sanctions, recours, notifications et politique de strikes. Modélisation du cycle de vie des sanctions comme une machine à états, pour que recours, notifications et ré-exécution restent cohérents malgré les retries et les échecs partiels. API de décision culminant à 70 req/s ; exécution idempotente avec une piste d'audit sur chaque action irréversible. Stack: Python 3.12, FastAPI, JSON-RPC, MySQL, Redis.",
    "tags": [
     "dailymotion",
     "trust-safety",
@@ -303,7 +303,7 @@ window.KB = {
    "section": "experience",
    "title": "Plateforme, données et expérience développeur",
    "anchor": "role-dailymotion-platform-data",
-   "text": "Dailymotion (Paris) — Ingénieur backend senior — Trust & Safety, 2020 — aujourd'hui. Construction du consommateur binlog qui garde le backlog de modération humaine synchronisé (pic à 70 req/s), avec replay et reprise sur échec partiel. Instrumentation des services avec Datadog ; livraison via Jenkins CI et des environnements Kubernetes basés sur Helm ; introduction du développement piloté par les specs avec des AI pair programmers. Stack: Datadog, Jenkins, Kubernetes, Helm, Docker.",
+   "text": "Dailymotion (Paris) — Ingénieur backend senior — Trust & Safety, 2020 — aujourd'hui. Construction du consommateur binlog qui garde le backlog de modération humaine synchronisé (186 événements/s en moyenne, pic à 848/s), avec replay et reprise sur échec partiel. Instrumentation des services avec Datadog ; livraison via Jenkins CI et des environnements Kubernetes basés sur Helm ; introduction du développement piloté par les specs avec des AI pair programmers. Stack: Datadog, Jenkins, Kubernetes, Helm, Docker.",
    "tags": [
     "dailymotion",
     "platform",
@@ -498,7 +498,7 @@ window.KB = {
    "section": "experience",
    "title": "Chiffres du CV",
    "anchor": "role-dailymotion-decision-platform",
-   "text": "L'API de décision sert jusqu'à 50 req/s avec une latence maximale observée de 10,4 ms par appel ; le consommateur binlog culmine à 70 req/s pour garder le backlog de modération humaine synchronisé ; treize ans d'expérience ; le cycle de vie des sanctions est modélisé comme une machine à états, avec une piste d'audit sur chaque action irréversible.",
+   "text": "L'API de décision culmine à 70 req/s ; le consommateur binlog garde le backlog de modération humaine synchronisé à 186 événements/s en moyenne et 848/s en pic ; treize ans d'expérience ; le cycle de vie des sanctions est modélisé comme une machine à états, avec une piste d'audit sur chaque action irréversible.",
    "tags": [
     "scale",
     "performance",

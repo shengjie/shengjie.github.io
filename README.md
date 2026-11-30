@@ -112,7 +112,7 @@ not to the prose.
 - The system prompt forbids invented employers, dates, titles, degrees,
   technologies, opinions and preferences, and lists what the dossier does not
   cover (salary, notice period, visa, hobbies…).
-- Numbers must be quoted as written (`50 req/s`, `10,4 ms`, `13 years`).
+- Numbers must be quoted as written (`70 req/s`, `848 events/s`, `13 years`).
 - Every answer renders the passages that were retrieved, the retrieval time,
   and a "what the model saw" panel with scores. Citations the model returns
   (`SOURCES: 1,3`) highlight the matching chips.
@@ -184,8 +184,8 @@ French chat path, both CVs, and the two PDFs.
 
 ### Measured on this machine (2026-11-29, RTX 2060 laptop, headless Chrome)
 
-- Retrieval: **47/47 cases** (24 EN + 23 FR); EN 20 passages / 909 words,
-  FR 20 passages / 1041 words; answers in 0.1–5 ms.
+- Retrieval: **47/47 cases** (24 EN + 23 FR); EN 20 passages / 898 words,
+  FR 20 passages / 1031 words; answers in 0.1–5 ms.
 - Both pages: **0 console errors, 0 uncaught exceptions**; retrieval, refusal,
   "why hire him", greeting and contact-reveal paths verified by real DOM events.
 - Contact details: 2 canvas images per page (EN/FR index and CV); the initial

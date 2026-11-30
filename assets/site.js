@@ -671,7 +671,7 @@ function systemPrompt() {
     "",
     "- Third person (he, Shengjie). 2 to 4 short sentences, under 80 words. No preamble, no headings, no restating the question.",
     "- Answer in your own words. Never copy or list the passages, and never write 'Passage' or the passage numbers in the answer.",
-    '- Use only facts in the passages. Quote numbers exactly: "50 req/s", "10.4 ms", "13 years".',
+    '- Use only facts in the passages. Quote numbers exactly: "70 req/s", "848 events/s", "13 years".',
     `- If the passages do not answer the question, say it is not in the dossier, name one thing the dossier does cover, and point to ${boundaries.fallback}. Never invent employers, dates, titles, degrees, technologies, opinions or preferences.`,
     `- The dossier does not contain: ${boundaries.missing.join("; ")}.`,
     `- ${t("ANSWER_LANGUAGE_RULE", "Answer in the visitor's language.")}`,

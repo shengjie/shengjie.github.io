@@ -45,9 +45,9 @@ export const profile = {
       "Treize ans de backend en Python, avant cela PHP et Symfony, encore avant .NET. Cette page est un CV que vous pouvez interroger : un petit modèle tourne sur votre GPU, lit quelques passages et répond uniquement à partir d'eux.",
     stats: [
       { value: "13", unit: "ans", label: "backend & plateformes" },
-      { value: "50", unit: "req/s", label: "débit de l'API de décision" },
-      { value: "10,4", unit: "ms", label: "latence maximale observée" },
-      { value: "70", unit: "req/s", label: "pic de synchro du backlog" },
+      { value: "70", unit: "req/s", label: "pic de l'API de décision" },
+      { value: "848", unit: "événements/s", label: "pic du bus d'événements" },
+      { value: "186", unit: "événements/s", label: "moyenne du bus d'événements" },
     ],
   },
 
@@ -152,7 +152,7 @@ export const profile = {
           bullets: [
             "Conception de l'API et du modèle de domaine derrière les décisions de contenu et de compte : stockage des décisions, exécution des sanctions, recours, notifications et politique de strikes.",
             "Modélisation du cycle de vie des sanctions comme une machine à états, pour que recours, notifications et ré-exécution restent cohérents malgré les retries et les échecs partiels.",
-            "API de décision servant jusqu'à 50 req/s avec une latence maximale observée de 10,4 ms par appel ; exécution idempotente avec une piste d'audit sur chaque action irréversible.",
+            "API de décision culminant à 70 req/s ; exécution idempotente avec une piste d'audit sur chaque action irréversible.",
           ],
           tech: ["Python 3.12", "FastAPI", "JSON-RPC", "MySQL", "Redis"],
           tags: ["trust-safety", "api", "domain-model", "architecture", "appeals", "sanctions"],
@@ -188,7 +188,7 @@ export const profile = {
           id: "platform-data",
           title: "Plateforme, données et expérience développeur",
           bullets: [
-            "Construction du consommateur binlog qui garde le backlog de modération humaine synchronisé (pic à 70 req/s), avec replay et reprise sur échec partiel.",
+            "Construction du consommateur binlog qui garde le backlog de modération humaine synchronisé (186 événements/s en moyenne, pic à 848/s), avec replay et reprise sur échec partiel.",
             "Instrumentation des services avec Datadog ; livraison via Jenkins CI et des environnements Kubernetes basés sur Helm ; introduction du développement piloté par les specs avec des AI pair programmers.",
           ],
           tech: ["Datadog", "Jenkins", "Kubernetes", "Helm", "Docker"],
@@ -356,7 +356,7 @@ export const profile = {
       title: "Chiffres du CV",
       anchor: "role-dailymotion-decision-platform",
       text:
-        "L'API de décision sert jusqu'à 50 req/s avec une latence maximale observée de 10,4 ms par appel ; le consommateur binlog culmine à 70 req/s pour garder le backlog de modération humaine synchronisé ; treize ans d'expérience ; le cycle de vie des sanctions est modélisé comme une machine à états, avec une piste d'audit sur chaque action irréversible.",
+        "L'API de décision culmine à 70 req/s ; le consommateur binlog garde le backlog de modération humaine synchronisé à 186 événements/s en moyenne et 848/s en pic ; treize ans d'expérience ; le cycle de vie des sanctions est modélisé comme une machine à états, avec une piste d'audit sur chaque action irréversible.",
       tags: ["scale", "performance", "latency", "throughput", "numbers", "metrics"],
       keywords: "échelle performance latence débit chiffres métriques trafic rapide",
     },

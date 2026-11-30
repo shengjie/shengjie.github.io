@@ -13,7 +13,7 @@ window.KB = {
  },
  "stats": {
   "chunks": 20,
-  "words": 911
+  "words": 898
  },
  "boundaries": {
   "covers": [
@@ -251,7 +251,7 @@ window.KB = {
    "section": "experience",
    "title": "Decision platform — API and domain design",
    "anchor": "role-dailymotion-decision-platform",
-   "text": "Dailymotion (Paris) — Senior Backend Engineer — Trust & Safety, 2020 — present. Designed the API and domain model behind content and account decisions: decision storage, sanction execution, appeals, notifications and strike policy. Modelled the sanction lifecycle as a state machine, so appeals, notifications and re-execution stay consistent under retries and partial failure. Decision API serving up to 50 req/s at a maximum observed latency of 10.4 ms per call; idempotent execution with an audit trail on every irreversible action. Stack: Python 3.12, FastAPI, JSON-RPC, MySQL, Redis.",
+   "text": "Dailymotion (Paris) — Senior Backend Engineer — Trust & Safety, 2020 — present. Designed the API and domain model behind content and account decisions: decision storage, sanction execution, appeals, notifications and strike policy. Modelled the sanction lifecycle as a state machine, so appeals, notifications and re-execution stay consistent under retries and partial failure. Decision API peaking at 70 req/s; idempotent execution with an audit trail on every irreversible action. Stack: Python 3.12, FastAPI, JSON-RPC, MySQL, Redis.",
    "tags": [
     "dailymotion",
     "trust-safety",
@@ -303,7 +303,7 @@ window.KB = {
    "section": "experience",
    "title": "Platform, data and developer experience",
    "anchor": "role-dailymotion-platform-data",
-   "text": "Dailymotion (Paris) — Senior Backend Engineer — Trust & Safety, 2020 — present. Built the binlog consumer that keeps the human moderation backlog in sync (peak 70 req/s), with replay and partial-failure recovery. Instrumented services with Datadog; shipped through Jenkins CI and Helm-based Kubernetes environments; introduced spec-driven development with AI pair programmers. Stack: Datadog, Jenkins, Kubernetes, Helm, Docker.",
+   "text": "Dailymotion (Paris) — Senior Backend Engineer — Trust & Safety, 2020 — present. Built the binlog consumer that keeps the human moderation backlog in sync (186 events/s on average, 848/s at peak), with replay and partial-failure recovery. Instrumented services with Datadog; shipped through Jenkins CI and Helm-based Kubernetes environments; introduced spec-driven development with AI pair programmers. Stack: Datadog, Jenkins, Kubernetes, Helm, Docker.",
    "tags": [
     "dailymotion",
     "platform",
@@ -498,7 +498,7 @@ window.KB = {
    "section": "experience",
    "title": "Numbers on the CV",
    "anchor": "role-dailymotion-decision-platform",
-   "text": "The decision API serves up to 50 req/s at a maximum observed latency of 10.4 ms per call; the binlog consumer peaks at 70 req/s keeping the human moderation backlog in sync; 13 years of experience; the sanction lifecycle is modelled as a state machine, with an audit trail on every irreversible action.",
+   "text": "The decision API peaks at 70 req/s; the binlog consumer keeps the human moderation backlog in sync at 186 events/s on average and 848/s at peak; 13 years of experience; the sanction lifecycle is modelled as a state machine, with an audit trail on every irreversible action.",
    "tags": [
     "scale",
     "performance",

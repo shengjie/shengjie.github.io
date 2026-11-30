@@ -50,9 +50,9 @@ export const profile = {
       "Thirteen years of backend work in Python, before that PHP and Symfony, before that .NET. This page is a CV you can interrogate: a small model runs on your GPU, reads a handful of passages, and answers from them — nothing else.",
     stats: [
       { value: "13", unit: "yrs", label: "backend & platforms" },
-      { value: "50", unit: "req/s", label: "decision API throughput" },
-      { value: "10.4", unit: "ms", label: "max observed latency" },
-      { value: "70", unit: "req/s", label: "backlog sync peak" },
+      { value: "70", unit: "req/s", label: "decision API peak" },
+      { value: "848", unit: "events/s", label: "event bus peak" },
+      { value: "186", unit: "events/s", label: "event bus average" },
     ],
   },
 
@@ -163,7 +163,7 @@ export const profile = {
           bullets: [
             "Designed the API and domain model behind content and account decisions: decision storage, sanction execution, appeals, notifications and strike policy.",
             "Modelled the sanction lifecycle as a state machine, so appeals, notifications and re-execution stay consistent under retries and partial failure.",
-            "Decision API serving up to 50 req/s at a maximum observed latency of 10.4 ms per call; idempotent execution with an audit trail on every irreversible action.",
+            "Decision API peaking at 70 req/s; idempotent execution with an audit trail on every irreversible action.",
           ],
           tech: ["Python 3.12", "FastAPI", "JSON-RPC", "MySQL", "Redis"],
           tags: ["trust-safety", "api", "domain-model", "architecture", "appeals", "sanctions"],
@@ -199,7 +199,7 @@ export const profile = {
           id: "platform-data",
           title: "Platform, data and developer experience",
           bullets: [
-            "Built the binlog consumer that keeps the human moderation backlog in sync (peak 70 req/s), with replay and partial-failure recovery.",
+            "Built the binlog consumer that keeps the human moderation backlog in sync (186 events/s on average, 848/s at peak), with replay and partial-failure recovery.",
             "Instrumented services with Datadog; shipped through Jenkins CI and Helm-based Kubernetes environments; introduced spec-driven development with AI pair programmers.",
           ],
           tech: ["Datadog", "Jenkins", "Kubernetes", "Helm", "Docker"],
@@ -375,7 +375,7 @@ export const profile = {
       title: "Numbers on the CV",
       anchor: "role-dailymotion-decision-platform",
       text:
-        "The decision API serves up to 50 req/s at a maximum observed latency of 10.4 ms per call; the binlog consumer peaks at 70 req/s keeping the human moderation backlog in sync; 13 years of experience; the sanction lifecycle is modelled as a state machine, with an audit trail on every irreversible action.",
+        "The decision API peaks at 70 req/s; the binlog consumer keeps the human moderation backlog in sync at 186 events/s on average and 848/s at peak; 13 years of experience; the sanction lifecycle is modelled as a state machine, with an audit trail on every irreversible action.",
       tags: ["scale", "performance", "latency", "throughput", "numbers", "metrics"],
       keywords: "scale performance latency throughput requests per second metrics numbers fast slow traffic",
     },

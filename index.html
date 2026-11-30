@@ -57,9 +57,9 @@
         <p class="hero__secondary">Thirteen years of backend work in Python, before that PHP and Symfony, before that .NET. This page is a CV you can interrogate: a small model runs on your GPU, reads a handful of passages, and answers from them — nothing else.</p>
         <ul class="stats" aria-label="Headline numbers">
           <li class="stat"><span class="stat__value">13</span><span class="stat__unit">yrs</span><span class="stat__label">backend &amp; platforms</span></li>
-          <li class="stat"><span class="stat__value">50</span><span class="stat__unit">req/s</span><span class="stat__label">decision API throughput</span></li>
-          <li class="stat"><span class="stat__value">10.4</span><span class="stat__unit">ms</span><span class="stat__label">max observed latency</span></li>
-          <li class="stat"><span class="stat__value">70</span><span class="stat__unit">req/s</span><span class="stat__label">backlog sync peak</span></li>
+          <li class="stat"><span class="stat__value">70</span><span class="stat__unit">req/s</span><span class="stat__label">decision API peak</span></li>
+          <li class="stat"><span class="stat__value">848</span><span class="stat__unit">events/s</span><span class="stat__label">event bus peak</span></li>
+          <li class="stat"><span class="stat__value">186</span><span class="stat__unit">events/s</span><span class="stat__label">event bus average</span></li>
         </ul>
       </div>
       <aside class="hero__card" aria-label="Identity card">
@@ -203,7 +203,7 @@
                 <ul class="bullets">
                   <li>Designed the API and domain model behind content and account decisions: decision storage, sanction execution, appeals, notifications and strike policy.</li>
                   <li>Modelled the sanction lifecycle as a state machine, so appeals, notifications and re-execution stay consistent under retries and partial failure.</li>
-                  <li>Decision API serving up to 50 req/s at a maximum observed latency of 10.4 ms per call; idempotent execution with an audit trail on every irreversible action.</li>
+                  <li>Decision API peaking at 70 req/s; idempotent execution with an audit trail on every irreversible action.</li>
                 </ul>
                 <p class="tech" aria-label="Stack"><span>Python 3.12</span><span>FastAPI</span><span>JSON-RPC</span><span>MySQL</span><span>Redis</span></p>
               </article>
@@ -227,7 +227,7 @@
               <article class="project" id="role-dailymotion-platform-data">
                 <h4 class="project__title">Platform, data and developer experience</h4>
                 <ul class="bullets">
-                  <li>Built the binlog consumer that keeps the human moderation backlog in sync (peak 70 req/s), with replay and partial-failure recovery.</li>
+                  <li>Built the binlog consumer that keeps the human moderation backlog in sync (186 events/s on average, 848/s at peak), with replay and partial-failure recovery.</li>
                   <li>Instrumented services with Datadog; shipped through Jenkins CI and Helm-based Kubernetes environments; introduced spec-driven development with AI pair programmers.</li>
                 </ul>
                 <p class="tech" aria-label="Stack"><span>Datadog</span><span>Jenkins</span><span>Kubernetes</span><span>Helm</span><span>Docker</span></p>

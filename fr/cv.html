@@ -275,7 +275,7 @@
             <ul>
               <li>Conception de l&#39;API et du modèle de domaine derrière les décisions de contenu et de compte : stockage des décisions, exécution des sanctions, recours, notifications et politique de strikes.</li>
               <li>Modélisation du cycle de vie des sanctions comme une machine à états, pour que recours, notifications et ré-exécution restent cohérents malgré les retries et les échecs partiels.</li>
-              <li>API de décision servant jusqu&#39;à 50 req/s avec une latence maximale observée de 10,4 ms par appel ; exécution idempotente avec une piste d&#39;audit sur chaque action irréversible.</li>
+              <li>API de décision culminant à 70 req/s ; exécution idempotente avec une piste d&#39;audit sur chaque action irréversible.</li>
             </ul>
             <p class="project__tech">Python 3.12 · FastAPI · JSON-RPC · MySQL · Redis</p>
           </div>
@@ -299,7 +299,7 @@
           <div class="project">
             <p class="project__title">Plateforme, données et expérience développeur</p>
             <ul>
-              <li>Construction du consommateur binlog qui garde le backlog de modération humaine synchronisé (pic à 70 req/s), avec replay et reprise sur échec partiel.</li>
+              <li>Construction du consommateur binlog qui garde le backlog de modération humaine synchronisé (186 événements/s en moyenne, pic à 848/s), avec replay et reprise sur échec partiel.</li>
               <li>Instrumentation des services avec Datadog ; livraison via Jenkins CI et des environnements Kubernetes basés sur Helm ; introduction du développement piloté par les specs avec des AI pair programmers.</li>
             </ul>
             <p class="project__tech">Datadog · Jenkins · Kubernetes · Helm · Docker</p>
