@@ -5,7 +5,8 @@
  * version anglaise : les ancres de la page, les preuves affichées dans le chat
  * et les liens profonds restent donc les mêmes dans les deux langues.
  *
- * Les faits viennent de cv-backend.html ; seuls les textes sont traduits.
+ * Les faits ont été transcrits du CV statique d'origine (cv-backend.html,
+ * supprimé du dépôt) ; seuls les textes sont traduits.
  */
 
 export const profile = {

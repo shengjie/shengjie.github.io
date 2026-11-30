@@ -231,12 +231,10 @@ in `tools/build.mjs` (and `site.url` in both profiles) if the domain changes.
   click too. Treat it as friction, not security.
 - The chat never speaks the address: the prompt points visitors at the contact
   block instead, so answers cannot leak it either.
-- `cv-backend.html` (the original source document) still contains the plaintext
-  address and phone, and GitHub Pages serves every file in the repo. Delete or
-  move it before publishing if that matters to you.
 - Copy in the templates ("I build the systems that decide what stays up",
   "How I work", "How it works", and their French equivalents) is editorial
-  framing of the CV facts. The facts themselves come from `cv-backend.html`.
+  framing of the CV facts. The facts themselves were taken from the original CV
+  document (removed from the repo; it contained the address in plain text).
 - Small local models can still hallucinate. The refusal path, the strict prompt
   and the evidence panel reduce it; they do not make it impossible. Read an
   answer, then click the evidence.
@@ -244,5 +242,4 @@ in `tools/build.mjs` (and `site.url` in both profiles) if the domain changes.
 ## Licences
 
 Site code and content: yours. WebLLM: Apache-2.0. Model weights carry their own
-licences (see the table). `cv-backend.html` is kept in the repo as the original
-source document.
+licences (see the table).

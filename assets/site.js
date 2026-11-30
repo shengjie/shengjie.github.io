@@ -708,7 +708,7 @@ function isSmalltalk(question) {
   if (/^(thanks|thank you|thx|merci)( (a lot|so much|beaucoup))?$/.test(normalized)) return "thanks";
   if (/^(great|nice|awesome|ok|okay|perfect|got it|parfait)$/.test(normalized)) return "thanks";
   if (/^(who are you|what are you|what is this|how does this work|qu'est ce que c'est)$/.test(normalized)) return "meta";
-  if (/^(bye|goodbye|a|ciao|au revoir)$/.test(normalized)) return "bye";
+  if (/^(bye|goodbye|ciao|au revoir)$/.test(normalized)) return "bye";
   return null;
 }
 

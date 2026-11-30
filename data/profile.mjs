@@ -7,7 +7,8 @@
  *   - cv.html     (printable CV)
  *   - assets/kb.js (retrieval corpus fed to WebLLM)
  *
- * Facts below are taken from cv-backend.html. `keywords` and `tags` exist only
+ * Facts below were originally transcribed from the old static CV
+ * (cv-backend.html, since removed from the repo). `keywords` and `tags` exist
  * to make retrieval accurate — they are never shown as prose.
  *
  * To change what the chat knows: edit an entry here, then `npm run build`.
