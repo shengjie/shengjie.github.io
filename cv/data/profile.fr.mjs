@@ -17,7 +17,7 @@ export const profile = {
     title: "Shengjie YU — Ingénieur backend senior, Trust & Safety",
     description:
       "Shengjie YU, ingénieur backend senior — APIs et plateformes en Python. La plateforme de décision Trust & Safety de Dailymotion. Interrogez le dossier : un petit modèle tourne dans votre navigateur.",
-    url: "https://shengjie.github.io/cv/fr/",
+    url: "https://shengjie.github.io/cv/?lang=fr",
   },
 
   person: {

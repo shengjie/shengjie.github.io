@@ -84,6 +84,8 @@ for (const page of pages) {
     const raw = (match[1] ?? match[2] ?? "").trim();
     if (!raw || raw === "#") continue;
     if (/^(mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
+    // Built at runtime by inline JS (e.g. `assets/kb.' + lang + '.js`).
+    if (raw.includes("'") || raw.includes('"')) continue;
 
     const line = lineOf(html, match.index ?? 0);
     const hashIndex = raw.indexOf("#");

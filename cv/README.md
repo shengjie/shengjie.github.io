@@ -1,21 +1,27 @@
 # The dossier — a CV you can interrogate (EN / FR)
 
-Personal site for **Shengjie YU**, in two languages:
+Personal site for **Shengjie YU**, bilingual on a single page:
 
 | | URL | Content |
 | --- | --- | --- |
 | English | `/cv/` | [`index.html`](index.html), [`cv.html`](cv.html) |
-| Français | `/cv/fr/` | [`fr/index.html`](fr/index.html), [`fr/cv.html`](fr/cv.html) |
+| Français | `/cv/?lang=fr` | same pages — the language switch lives in the header |
+| old `/cv/fr/` links | `/cv/fr/` | redirect stubs to `/cv/?lang=fr` |
 
 The repository root holds a small hub page (avatar + access points) that links
 here, to `/blog/`, and to the public repositories. The dossier itself is this
 `cv/` directory; all of its links and assets are document-relative.
 
-Each language has its own CV, its own retrieval corpus, its own UI copy and its
-own chat transcript. The language model runs in the visitor's browser through
-[WebLLM](https://webllm.mlc.ai/docs/) (WebGPU), and every answer is grounded in a
-hand-written corpus retrieved with a tiny BM25 index. No server, no API key, no
-analytics.
+Both languages live on **one page each**: the English copy is inline and every
+translatable element carries a `data-i18n` key; the build emits the French
+strings as [`assets/i18n.fr.js`](assets/i18n.fr.js), applied in the browser by
+[`assets/i18n.js`](assets/i18n.js). The language is resolved at load time
+(`?lang=` → localStorage → browser language) and remembered; switching language
+reloads the page. Each language has its own retrieval corpus, its own UI copy
+and its own chat transcript. The language model runs in the visitor's browser
+through [WebLLM](https://webllm.mlc.ai/docs/) (WebGPU), and every answer is
+grounded in a hand-written corpus retrieved with a tiny BM25 index. No server,
+no API key, no analytics.
 
 ```
 question ──► BM25F retriever ──► up to 6 passages ──► WebLLM (in-browser) ──► answer + evidence
@@ -31,9 +37,9 @@ answers with the exact passage it matched. Nothing breaks; the AI is the extra.
 Requires Node 18+ (this machine: `fnm exec --using=v26.13.1 -- node ...`).
 
 ```bash
-npm run build     # both languages → index.html, cv.html, fr/*, assets/kb.<lang>.js
+npm run build     # one bilingual page → index.html, cv.html, assets/i18n.fr.js, assets/kb.<lang>.js
 npm test          # retrieval assertions for EN and FR
-npm run serve     # http://127.0.0.1:4173 and /fr/
+npm run serve     # http://127.0.0.1:4173
 ```
 
 The generated HTML is committed, so GitHub Pages serves it without a build
@@ -47,12 +53,14 @@ data/profile.fr.mjs     French content, same ids and anchors
 data/ui.mjs             every UI string, per language (templates + runtime)
 assets/retriever.js     BM25F + query expansion + French/English synonyms
 assets/site.js          chat, streaming, evidence, model dialog, persistence
+assets/i18n.js          applies the French strings to the data-i18n keys
+assets/i18n.fr.js       generated: every French string, keyed by data-i18n
 assets/worker.js        WebLLM runs here so generation never blocks the page
 assets/models.js        model catalogue with EN/FR notes
 assets/contact.js       draws email/phone to canvas, click to reveal a real link
 assets/contact-data.js  generated: base64 contact payload (no plaintext address)
 assets/site.css         the design (paper dossier + dark review console)
-src/index.tpl.html      one layout, language-neutral; copy arrives as tokens
+src/index.tpl.html      one layout, English copy inline + data-i18n keys
 src/cv.tpl.html         printable CV shell (self-contained CSS, A4)
 tools/build.mjs         generator: both languages, per-language validation
 tools/test-retriever.mjs
@@ -63,31 +71,40 @@ tools/e2e-model.mjs     headless Chrome: really loads a model and answers
 
 ## How the bilingual build works
 
-`tools/build.mjs` loops over `[en, fr]`. For each language it:
+`tools/build.mjs` renders the dossier and the printable CV **once**, with the
+English copy inline. For each language it also:
 
 1. builds the retrieval chunks from that language's profile,
-2. fills the shared templates with that language's `data/ui.mjs` strings
-   (placeholders like `{{STEP1_TEXT}}`, resolved in several passes so a string
-   can itself contain `{{CHUNK_COUNT}}` or `{{DEFAULT_MODEL_MB}}`),
-3. renders the dossier and the printable CV,
-4. writes `index.html` / `cv.html` (EN at the root, FR under `fr/`),
-5. writes `assets/kb.<lang>.js` + `data/kb.<lang>.json`,
-6. fails if a chunk points at a missing anchor, or if the email/phone ever
+2. collects every translatable string — UI copy from `data/ui.mjs` *and*
+   profile prose — under stable keys (`role.dailymotion.title`,
+   `project.dailymotion.back-office.bullet.0`, `NAV_CHAT`, …), with the build
+   tokens (`{{CHUNK_COUNT}}`, `{{CV_HREF}}`…) resolved,
+3. fails if the EN and FR key sets differ, or if a `data-i18n` key on the
+   rendered pages is missing from the FR map,
+4. emits `assets/kb.<lang>.js` + `data/kb.<lang>.json` (the FR string map goes
+   to `assets/i18n.fr.js`),
+5. fails if a chunk points at a missing anchor, or if the email/phone ever
    appears as plain text.
 
 Both profiles keep **the same experience/project ids**, so dossier anchors,
 evidence jumps and deep links are identical in both languages — only the prose
-changes. French pages load assets with a `../` prefix and get `<html lang="fr">`,
-a French canonical URL, `hreflang` alternates and `og:locale`.
+changes.
 
-The language switch lives in the header (`FR` / `EN`) and in the CV screen bar.
-Chat transcripts are stored per language (`dossier:chat:v1:en` / `:fr`), so
-switching does not replay the other language's conversation. The chosen model is
-shared, because the weights are cached per browser.
+The language is resolved by a small bootstrap in the page: `?lang=` in the URL,
+then the stored `dossier:lang`, then the browser language; it sets
+`<html lang>` and `document.write`s the matching knowledge base before
+`assets/site.js` runs. Switching language navigates to `?lang=xx`, which
+reloads the page — that keeps the KB, the status copy and the transcript
+consistent. The toggle lives in the header (`FR` / `EN`) and in the CV screen
+bar. Chat transcripts are stored per language (`dossier:chat:v1:en` / `:fr`).
+The chosen model is shared, because the weights are cached per browser.
+`/cv/fr/index.html` and `/cv/fr/cv.html` are meta-refresh stubs pointing old
+links at `?lang=fr`.
 
 The French corpus is a full translation with French keywords, and the retriever
 gains French stemming (`ment → `, elisions) and synonyms (`possède → décision`,
-`étudié → formation`, `encadré → leadership`, `habite → Antony`…). On `/cv/fr/` the
+`étudié → formation`, `encadré → leadership`, `habite → Antony`…). On the French
+page (`?lang=fr`) the
 system prompt also tells the model to answer in French; the model is
 multilingual, so it quotes English-ish technologies from French passages.
 
@@ -120,7 +137,7 @@ not to the prose.
 - Every answer renders the passages that were retrieved, the retrieval time,
   and a "what the model saw" panel with scores. Citations the model returns
   (`SOURCES: 1,3`) highlight the matching chips.
-- The answer language follows the page: English on `/cv/`, French on `/cv/fr/`.
+- The answer language follows the page: English by default, French with `?lang=fr`.
 - Answers are **paced at ~30 tokens/s** (120 characters/s) through one character
   queue, so retrieval answers type out instead of appearing instantly and a fast
   GPU cannot outrun reading. Tune `STREAM_TOKENS_PER_SEC` in
@@ -165,7 +182,9 @@ together; check the model ids against `prebuiltAppConfig` when you do.
 
 1. Copy `data/profile.fr.mjs` → `data/profile.<lang>.mjs`, translate, keep ids.
 2. Add the language block to `data/ui.mjs`.
-3. Add an entry to `LANGUAGES` in `tools/build.mjs` (`dir`, `asset`, `alt` URLs).
+3. Add an entry to `LANGUAGES` in `tools/build.mjs`, extend the language
+   resolution in `assets/i18n.js` and the `langBootstrap` in the build, and add
+   the new strings to `collectStrings`.
 4. Add retrieval test cases for it, and a probe to `tools/preview.mjs`.
 
 ## Testing
@@ -215,7 +234,7 @@ npm run build
 git add -A && git commit -m "rebuild dossier" && git push
 ```
 
-GitHub Pages serves `/cv/` and `/cv/fr/` directly. The only external requests
+GitHub Pages serves `/cv/` directly (`/cv/fr/` is a redirect stub). The only external requests
 are Google Fonts, the WebLLM runtime/weights from jsDelivr and Hugging Face.
 Self-host the fonts if you want to drop the last third-party request. The
 `hreflang`/canonical URLs assume `https://shengjie.github.io/cv/` — update

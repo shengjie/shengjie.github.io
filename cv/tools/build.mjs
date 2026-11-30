@@ -1,10 +1,19 @@
 /**
- * Static generator: data/profile.{mjs,fr.mjs} → index.html, cv.html, fr/*,
- * assets/kb.<lang>.js
+ * Static generator: data/profile.{mjs,fr.mjs} → ONE bilingual index.html +
+ * cv.html, assets/i18n.fr.js (French strings), assets/kb.<lang>.js.
  *
- * No framework, no bundler. Run `npm run build` after editing a profile or the
- * copy in data/ui.mjs. The script fails loudly if a retrieval chunk points at a
- * dossier anchor that does not exist, or if contact details leak as text.
+ * The page ships with the English copy inline and a `data-i18n` key on every
+ * translatable node. The build also collects the same keys for French and
+ * emits them as window.I18N.fr; assets/i18n.js applies them in the browser.
+ * The language is resolved at load time (?lang= → localStorage → navigator);
+ * switching language reloads the page so the per-language knowledge base
+ * (kb.en.js / kb.fr.js) and transcript stay consistent. /cv/fr/* survives as
+ * a redirect stub for old links.
+ *
+ * No framework, no bundler. Run `npm run build` after editing a profile or
+ * the copy in data/ui.mjs. The script fails loudly if a retrieval chunk
+ * points at a dossier anchor that does not exist, if an EN/FR string key is
+ * missing from either language, or if contact details leak as text.
  */
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -51,6 +60,9 @@ function levels(lang, key, usedUntil) {
   return base;
 }
 
+/** Dictionary key for a skill's level label (title attribute + sr-only text). */
+const levelKey = (item) => (item.usedUntil ? `level.${item.level}.${item.usedUntil}` : `level.${item.level}`);
+
 /* ------------------------------------------------------------------ blocks */
 
 function renderHero(profile, lang, asset = "") {
@@ -59,34 +71,34 @@ function renderHero(profile, lang, asset = "") {
   return `
     <section class="hero" id="top">
       <div class="hero__text">
-        <p class="kicker"><span class="kicker__led" aria-hidden="true"></span>${esc(hero.kicker)}</p>
+        <p class="kicker"><span class="kicker__led" aria-hidden="true"></span><span data-i18n="hero.kicker">${esc(hero.kicker)}</span></p>
         <h1 class="hero__name">${esc(person.name)}</h1>
         <p class="hero__role">
-          <span>${esc(person.role)}</span><span class="sep">/</span><span>${esc(person.focus)}</span>
-          <span class="sep">/</span><span>${esc(person.discipline)}</span>
-          <span class="sep">/</span><span>${esc(person.location)}</span>
+          <span data-i18n="person.role">${esc(person.role)}</span><span class="sep">/</span><span data-i18n="person.focus">${esc(person.focus)}</span>
+          <span class="sep">/</span><span data-i18n="person.discipline">${esc(person.discipline)}</span>
+          <span class="sep">/</span><span data-i18n="person.location">${esc(person.location)}</span>
         </p>
-        <p class="hero__statement">${esc(hero.statement)}</p>
-        <p class="hero__paragraph">${esc(hero.paragraph)}</p>
-        <p class="hero__secondary">${esc(hero.secondary)}</p>
+        <p class="hero__statement" data-i18n="hero.statement">${esc(hero.statement)}</p>
+        <p class="hero__paragraph" data-i18n="hero.paragraph">${esc(hero.paragraph)}</p>
+        <p class="hero__secondary" data-i18n="hero.secondary">${esc(hero.secondary)}</p>
         <ul class="stats" aria-label="Headline numbers">
 ${hero.stats
   .map(
-    (stat) => `          <li class="stat"><span class="stat__value">${esc(stat.value)}</span><span class="stat__unit">${esc(stat.unit)}</span><span class="stat__label">${esc(stat.label)}</span></li>`,
+    (stat, i) => `          <li class="stat"><span class="stat__value">${esc(stat.value)}</span><span class="stat__unit" data-i18n="hero.stat.${i}.unit">${esc(stat.unit)}</span><span class="stat__label" data-i18n="hero.stat.${i}.label">${esc(stat.label)}</span></li>`,
   )
   .join("\n")}
         </ul>
       </div>
       <aside class="hero__card" aria-label="Identity card">
         <div class="hero__photo-frame">
-          <img class="hero__photo" src="${esc(asset + person.photo)}" width="320" height="320" alt="${esc(withVars(t.PORTRAIT_ALT, { name: person.name }))}" loading="eager" decoding="async">
+          <img class="hero__photo" src="${esc(asset + person.photo)}" width="320" height="320" alt="${esc(withVars(t.PORTRAIT_ALT, { name: person.name }))}" loading="eager" decoding="async" data-i18n-alt="PORTRAIT_ALT">
         </div>
         <dl class="hero__facts">
-          <div><dt>${esc(t.CARD_CURRENTLY)}</dt><dd>${esc(person.role)}, ${esc(person.discipline)}<br>${esc(person.org)}</dd></div>
-          <div><dt>${esc(t.CARD_BASED)}</dt><dd>${esc(person.location)}</dd></div>
-          <div><dt>${esc(t.CARD_LANGUAGES)}</dt><dd>${profile.languages.map((l) => `${esc(l.name)} <span class="fact-level">${esc(l.level)}</span>`).join("<br>")}</dd></div>
+          <div><dt data-i18n="CARD_CURRENTLY">${esc(t.CARD_CURRENTLY)}</dt><dd data-i18n-html="card.currently-value">${esc(person.role)}, ${esc(person.discipline)}<br>${esc(person.org)}</dd></div>
+          <div><dt data-i18n="CARD_BASED">${esc(t.CARD_BASED)}</dt><dd>${esc(person.location)}</dd></div>
+          <div><dt data-i18n="CARD_LANGUAGES">${esc(t.CARD_LANGUAGES)}</dt><dd data-i18n-html="card.languages-values">${profile.languages.map((l) => `${esc(l.name)} <span class="fact-level">${esc(l.level)}</span>`).join("<br>")}</dd></div>
         </dl>
-        <a class="hero__cta" href="#console">${esc(t.HERO_CTA)} <span aria-hidden="true">→</span></a>
+        <a class="hero__cta" href="#console"><span data-i18n="HERO_CTA">${esc(t.HERO_CTA)}</span> <span aria-hidden="true">→</span></a>
       </aside>
     </section>`;
 }
@@ -95,7 +107,7 @@ function renderChips(profile) {
   return profile.prompts
     .map(
       (prompt, i) =>
-        `            <button class="chip chip--ask" type="button" data-prompt="${esc(prompt)}" data-index="${i + 1}">${esc(prompt)}</button>`,
+        `            <button class="chip chip--ask" type="button" data-prompt="${esc(prompt)}" data-i18n-prompt="chip.${i + 1}" data-index="${i + 1}" data-i18n="chip.${i + 1}">${esc(prompt)}</button>`,
     )
     .join("\n");
 }
@@ -109,19 +121,19 @@ function renderDossier(profile, lang) {
       (role) => `
           <li class="role" id="${esc(roleAnchor(role))}">
             <div class="role__rail">
-              <span class="role__period">${esc(role.period)}</span>
-              <span class="role__place">${esc(role.place)}</span>
+              <span class="role__period" data-i18n="role.${esc(role.id)}.period">${esc(role.period)}</span>
+              <span class="role__place" data-i18n="role.${esc(role.id)}.place">${esc(role.place)}</span>
             </div>
             <div class="role__body">
-              <h3 class="role__title">${esc(role.title)}</h3>
+              <h3 class="role__title" data-i18n="role.${esc(role.id)}.title">${esc(role.title)}</h3>
               <p class="role__company">${esc(role.company)}</p>
-              <p class="role__intro">${esc(role.intro)}</p>
+              <p class="role__intro" data-i18n="role.${esc(role.id)}.intro">${esc(role.intro)}</p>
 ${role.projects
   .map(
     (project) => `              <article class="project" id="${esc(projectAnchor(role, project))}">
-                <h4 class="project__title">${esc(project.title)}</h4>
+                <h4 class="project__title" data-i18n="project.${esc(role.id)}.${esc(project.id)}.title">${esc(project.title)}</h4>
                 <ul class="bullets">
-${project.bullets.map((bullet) => `                  <li>${esc(bullet)}</li>`).join("\n")}
+${project.bullets.map((bullet, i) => `                  <li data-i18n="project.${esc(role.id)}.${esc(project.id)}.bullet.${i}">${esc(bullet)}</li>`).join("\n")}
                 </ul>
                 <p class="tech" aria-label="Stack">${project.tech.map((t) => `<span>${esc(t)}</span>`).join("")}</p>
               </article>`,
@@ -134,9 +146,9 @@ ${project.bullets.map((bullet) => `                  <li>${esc(bullet)}</li>`).j
 
   const skillsHtml = skills
     .map(
-      (group) => `
+      (group, gi) => `
           <div class="skillgroup">
-            <h3 class="skillgroup__title">${esc(group.group)}</h3>
+            <h3 class="skillgroup__title" data-i18n="skillgroup.${gi}">${esc(group.group)}</h3>
             <ul class="skilllist">
 ${group.items
   .map((item) => {
@@ -148,7 +160,8 @@ ${group.items
         return `<i class="${filled ? "on" : ""}${extra}"></i>`;
       })
       .join("");
-    return `              <li class="skill" title="${esc(level.label)}"><span class="skill__name">${esc(item.name)}</span><span class="skill__meter" aria-hidden="true">${dots}</span><span class="sr-only">${esc(level.label)}</span></li>`;
+    const key = levelKey(item);
+    return `              <li class="skill" title="${esc(level.label)}" data-i18n-title="${key}"><span class="skill__name">${esc(item.name)}</span><span class="skill__meter" aria-hidden="true">${dots}</span><span class="sr-only" data-i18n="${key}">${esc(level.label)}</span></li>`;
   })
   .join("\n")}
             </ul>
@@ -160,11 +173,11 @@ ${group.items
     .map(
       (entry) => `
           <li class="edu" id="edu-${esc(entry.id)}">
-            <span class="edu__period">${esc(entry.period)}</span>
+            <span class="edu__period" data-i18n="edu.${esc(entry.id)}.period">${esc(entry.period)}</span>
             <div class="edu__body">
-              <h3 class="edu__degree">${esc(entry.degree)}</h3>
-              <p class="edu__school">${esc(entry.school)}<span class="sep">·</span>${esc(entry.place)}</p>
-              <p class="edu__detail">${esc(entry.detail)}</p>
+              <h3 class="edu__degree" data-i18n="edu.${esc(entry.id)}.degree">${esc(entry.degree)}</h3>
+              <p class="edu__school">${esc(entry.school)}<span class="sep">·</span><span data-i18n="edu.${esc(entry.id)}.place">${esc(entry.place)}</span></p>
+              <p class="edu__detail" data-i18n="edu.${esc(entry.id)}.detail">${esc(entry.detail)}</p>
             </div>
           </li>`,
     )
@@ -175,8 +188,8 @@ ${group.items
       (item, i) => `
           <li class="principle">
             <span class="principle__num">${String(i + 1).padStart(2, "0")}</span>
-            <h3 class="principle__title">${esc(item.title)}</h3>
-            <p class="principle__text">${esc(item.text)}</p>
+            <h3 class="principle__title" data-i18n="principle.${i}.title">${esc(item.title)}</h3>
+            <p class="principle__text" data-i18n="principle.${i}.text">${esc(item.text)}</p>
           </li>`,
     )
     .join("\n");
@@ -184,16 +197,16 @@ ${group.items
   return `
       <section class="dsection" id="summary">
         <div class="dsection__head">
-          <h2 class="dsection__title">${esc(t.DS_PROFILE)}</h2>
-          <p class="dsection__note">${esc(t.DS_PROFILE_NOTE)}</p>
+          <h2 class="dsection__title" data-i18n="DS_PROFILE">${esc(t.DS_PROFILE)}</h2>
+          <p class="dsection__note" data-i18n="DS_PROFILE_NOTE">${esc(t.DS_PROFILE_NOTE)}</p>
         </div>
-        <p class="lede">${esc(summary)}</p>
+        <p class="lede" data-i18n="summary">${esc(summary)}</p>
       </section>
 
       <section class="dsection" id="experience">
         <div class="dsection__head">
-          <h2 class="dsection__title">${esc(t.DS_EXPERIENCE)}</h2>
-          <p class="dsection__note">${esc(t.DS_EXPERIENCE_NOTE)}</p>
+          <h2 class="dsection__title" data-i18n="DS_EXPERIENCE">${esc(t.DS_EXPERIENCE)}</h2>
+          <p class="dsection__note" data-i18n="DS_EXPERIENCE_NOTE">${esc(t.DS_EXPERIENCE_NOTE)}</p>
         </div>
         <ol class="roles">${experienceHtml}
         </ol>
@@ -201,8 +214,8 @@ ${group.items
 
       <section class="dsection" id="skills">
         <div class="dsection__head">
-          <h2 class="dsection__title">${esc(t.DS_SKILLS)}</h2>
-          <p class="dsection__note">${esc(t.DS_SKILLS_NOTE)}</p>
+          <h2 class="dsection__title" data-i18n="DS_SKILLS">${esc(t.DS_SKILLS)}</h2>
+          <p class="dsection__note" data-i18n="DS_SKILLS_NOTE">${esc(t.DS_SKILLS_NOTE)}</p>
         </div>
         <div class="skillgrid">${skillsHtml}
         </div>
@@ -211,18 +224,18 @@ ${group.items
       <section class="dsection dsection--split">
         <div class="split__col" id="education">
           <div class="dsection__head">
-            <h2 class="dsection__title">${esc(t.DS_EDUCATION)}</h2>
+            <h2 class="dsection__title" data-i18n="DS_EDUCATION">${esc(t.DS_EDUCATION)}</h2>
           </div>
           <ol class="edus">${educationHtml}
           </ol>
         </div>
         <div class="split__col" id="languages">
           <div class="dsection__head">
-            <h2 class="dsection__title">${esc(t.DS_LANGUAGES)}</h2>
+            <h2 class="dsection__title" data-i18n="DS_LANGUAGES">${esc(t.DS_LANGUAGES)}</h2>
           </div>
           <ul class="langgrid">
 ${languages
-  .map((lang2) => `            <li class="lang"><span class="lang__name">${esc(lang2.name)}</span><span class="lang__level">${esc(lang2.level)}</span></li>`)
+  .map((lang2, i) => `            <li class="lang"><span class="lang__name">${esc(lang2.name)}</span><span class="lang__level" data-i18n="language.${i}.level">${esc(lang2.level)}</span></li>`)
   .join("\n")}
           </ul>
         </div>
@@ -230,8 +243,8 @@ ${languages
 
       <section class="dsection" id="principles">
         <div class="dsection__head">
-          <h2 class="dsection__title">${esc(t.DS_PRINCIPLES)}</h2>
-          <p class="dsection__note">${esc(t.DS_PRINCIPLES_NOTE)}</p>
+          <h2 class="dsection__title" data-i18n="DS_PRINCIPLES">${esc(t.DS_PRINCIPLES)}</h2>
+          <p class="dsection__note" data-i18n="DS_PRINCIPLES_NOTE">${esc(t.DS_PRINCIPLES_NOTE)}</p>
         </div>
         <ol class="principles">${principlesHtml}
         </ol>
@@ -239,23 +252,23 @@ ${languages
 
       <section class="dsection dsection--contact" id="contact">
         <div class="dsection__head">
-          <h2 class="dsection__title">${esc(t.DS_CONTACT)}</h2>
-          <p class="dsection__note">${esc(t.DS_CONTACT_NOTE)}</p>
+          <h2 class="dsection__title" data-i18n="DS_CONTACT">${esc(t.DS_CONTACT)}</h2>
+          <p class="dsection__note" data-i18n="DS_CONTACT_NOTE">${esc(t.DS_CONTACT_NOTE)}</p>
         </div>
         <div class="contact__primary">
-          <button class="contact__reveal contact__reveal--mail" type="button" data-contact="email" aria-label="${esc(t.CONTACT_EMAIL_ARIA)}"><span class="contact__fallback">${esc(t.CONTACT_FALLBACK_EMAIL)}</span></button>
+          <button class="contact__reveal contact__reveal--mail" type="button" data-contact="email" aria-label="${esc(t.CONTACT_EMAIL_ARIA)}" data-i18n-aria-label="CONTACT_EMAIL_ARIA"><span class="contact__fallback" data-i18n="CONTACT_FALLBACK_EMAIL">${esc(t.CONTACT_FALLBACK_EMAIL)}</span></button>
         </div>
-        <p class="contact__hint">${esc(t.CONTACT_HINT)}</p>
+        <p class="contact__hint" data-i18n="CONTACT_HINT">${esc(t.CONTACT_HINT)}</p>
         <ul class="contact__list">
-          <li><span class="k">${esc(t.CONTACT_PHONE_LABEL)}</span><button class="contact__reveal contact__reveal--inline" type="button" data-contact="phone" aria-label="${esc(t.CONTACT_PHONE_ARIA)}"><span class="contact__fallback">${esc(t.CONTACT_FALLBACK_PHONE)}</span></button></li>
+          <li><span class="k" data-i18n="CONTACT_PHONE_LABEL">${esc(t.CONTACT_PHONE_LABEL)}</span><button class="contact__reveal contact__reveal--inline" type="button" data-contact="phone" aria-label="${esc(t.CONTACT_PHONE_ARIA)}" data-i18n-aria-label="CONTACT_PHONE_ARIA"><span class="contact__fallback" data-i18n="CONTACT_FALLBACK_PHONE">${esc(t.CONTACT_FALLBACK_PHONE)}</span></button></li>
 ${person.links
   .map(
-    (link) => `          <li><span class="k">${esc(link.label.toLowerCase())}</span><a href="${esc(link.href)}" rel="me noopener">${esc(link.handle)}</a></li>`,
+    (link, i) => `          <li><span class="k" data-i18n="link.${i}.label">${esc(link.label.toLowerCase())}</span><a href="${esc(link.href)}" rel="me noopener">${esc(link.handle)}</a></li>`,
   )
   .join("\n")}
-          <li><span class="k">${esc(t.CONTACT_BASED_LABEL)}</span><span>${esc(person.location)}</span></li>
+          <li><span class="k" data-i18n="CONTACT_BASED_LABEL">${esc(t.CONTACT_BASED_LABEL)}</span><span>${esc(person.location)}</span></li>
         </ul>
-        <noscript><p class="contact__hint">${esc(t.CONTACT_NOSCRIPT)}</p></noscript>
+        <noscript><p class="contact__hint" data-i18n="CONTACT_NOSCRIPT">${esc(t.CONTACT_NOSCRIPT)}</p></noscript>
       </section>`;
 }
 
@@ -371,6 +384,126 @@ function buildChunks(profile) {
   return chunks.map(({ score, ...rest }) => rest);
 }
 
+/* ------------------------------------------------------- i18n dictionaries */
+
+/** The head bootstrap shared by both templates (kb load only on the dossier). */
+function langBootstrap(asset, withKb) {
+  const kbLine = withKb
+    ? `  document.write('<script src="${asset}assets/kb.' + lang + '.js"><\\/script>');\n`
+    : "";
+  return `(function () {
+  var lang;
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var stored = localStorage.getItem("dossier:lang");
+    var nav = (navigator.language || "en").slice(0, 2);
+    lang = q === "fr" || q === "en" ? q : stored === "fr" || stored === "en" ? stored : nav === "fr" ? "fr" : "en";
+    localStorage.setItem("dossier:lang", lang);
+  } catch (e) {
+    lang = "en";
+  }
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute("data-lang", lang);
+  window.DossierLang = lang;
+${kbLine}})();`;
+}
+
+/**
+ * Every translatable string for one language, flat key → string. The EN map
+ * is only used for the key-parity check (the EN copy is rendered inline); the
+ * FR map becomes assets/i18n.fr.js. Keys must match the data-i18n attributes
+ * emitted by the renderers — the build verifies both directions.
+ */
+function collectStrings(spec, vars) {
+  const { lang, profile } = spec;
+  const t = ui[lang];
+  const s = {};
+  const add = (key, value) => {
+    s[key] = String(value ?? "");
+  };
+
+  // UI copy, with build tokens ({{CHUNK_COUNT}}, {{CV_HREF}}, …) resolved.
+  for (const [key, value] of Object.entries(t)) {
+    if (typeof value !== "string") continue;
+    add(key, fill(value, vars, `ui:${lang}:${key}`));
+  }
+
+  add("TITLE", profile.site.title);
+  add("DESCRIPTION", profile.site.description);
+  add("PORTRAIT_ALT", withVars(t.PORTRAIT_ALT, { name: profile.person.name }));
+
+  const { person, hero } = profile;
+  add("hero.kicker", hero.kicker);
+  add("hero.statement", hero.statement);
+  add("hero.paragraph", hero.paragraph);
+  add("hero.secondary", hero.secondary);
+  hero.stats.forEach((stat, i) => {
+    add(`hero.stat.${i}.unit`, stat.unit);
+    add(`hero.stat.${i}.label`, stat.label);
+  });
+  add("person.role", person.role);
+  add("person.focus", person.focus);
+  add("person.discipline", person.discipline);
+  add("person.location", person.location);
+  add("card.currently-value", `${esc(person.role)}, ${esc(person.discipline)}<br>${esc(person.org)}`);
+  add(
+    "card.languages-values",
+    profile.languages.map((l) => `${esc(l.name)} <span class="fact-level">${esc(l.level)}</span>`).join("<br>"),
+  );
+  profile.prompts.forEach((prompt, i) => add(`chip.${i + 1}`, prompt));
+  add("summary", profile.summary);
+
+  for (const role of profile.experience) {
+    add(`role.${role.id}.period`, role.period);
+    add(`role.${role.id}.place`, role.place);
+    add(`role.${role.id}.title`, role.title);
+    add(`role.${role.id}.intro`, role.intro);
+    for (const project of role.projects) {
+      add(`project.${role.id}.${project.id}.title`, project.title);
+      project.bullets.forEach((bullet, i) => add(`project.${role.id}.${project.id}.bullet.${i}`, bullet));
+    }
+  }
+
+  profile.skills.forEach((group, gi) => {
+    add(`skillgroup.${gi}`, group.group);
+    for (const item of group.items) add(levelKey(item), levels(lang, item.level, item.usedUntil).label);
+  });
+
+  for (const entry of profile.education) {
+    add(`edu.${entry.id}.period`, entry.period);
+    add(`edu.${entry.id}.degree`, entry.degree);
+    add(`edu.${entry.id}.place`, entry.place);
+    add(`edu.${entry.id}.detail`, entry.detail);
+  }
+  profile.languages.forEach((l, i) => {
+    add(`language.${i}.name`, l.name);
+    add(`language.${i}.level`, l.level);
+  });
+  profile.principles.forEach((item, i) => {
+    add(`principle.${i}.title`, item.title);
+    add(`principle.${i}.text`, item.text);
+  });
+  person.links.forEach((link, i) => add(`link.${i}.label`, link.label.toLowerCase()));
+
+  // Printable CV composites.
+  add("cv.header.role", `${person.role} — ${person.focus} · ${person.discipline}`);
+  profile.skills.forEach((group, gi) => {
+    add(
+      `cv.skills.${gi}`,
+      group.items
+        .map((item) => `${esc(item.name)} <span class="lvl">${esc(levels(lang, item.level, item.usedUntil).label)}</span>`)
+        .join(", "),
+    );
+  });
+  for (const entry of profile.education) {
+    add(`cv.edu.${entry.id}.school`, `${entry.school}, ${entry.place}`);
+    add(`cv.edu.${entry.id}.detail`, `${entry.degree} — ${entry.detail}`);
+  }
+  add("cv.footer.interactive", `${t.CV_INTERACTIVE} ${profile.site.url}`);
+
+  return s;
+}
+
 /* ---------------------------------------------------------------- assemble */
 
 function fill(template, tokens, label) {
@@ -395,25 +528,19 @@ const LANGUAGES = [
     lang: "en",
     profile: profileEn,
     profileFile: "data/profile.mjs",
-    dir: "",
-    asset: "",
     label: "English",
   },
   {
     lang: "fr",
     profile: profileFr,
     profileFile: "data/profile.fr.mjs",
-    dir: "fr/",
-    asset: "../",
     label: "Français",
   },
 ];
 
-async function buildLanguage({ lang, profile, profileFile, dir, asset, label }) {
+function buildKb(spec) {
+  const { lang, profile, profileFile, chunks, words } = spec;
   const t = ui[lang];
-  const chunks = buildChunks(profile);
-  const words = chunks.reduce((n, chunk) => n + chunk.text.split(/\s+/).length, 0);
-
   const kb = {
     version: "1.0.0",
     lang,
@@ -434,86 +561,161 @@ async function buildLanguage({ lang, profile, profileFile, dir, asset, label }) 
     ),
     chunks,
   };
+  return {
+    jsBody: `/* generated by tools/build.mjs — do not edit */\nwindow.KB = ${JSON.stringify(kb, null, 1)};\n`,
+    jsonBody: `${JSON.stringify(kb, null, 2)}\n`,
+  };
+}
 
-  const tokens = {
-    TITLE: esc(profile.site.title),
-    DESCRIPTION: esc(profile.site.description),
-    URL: esc(profile.site.url),
-    LANG: lang,
-    LOCATION: esc(profile.person.location),
-    YEAR: String(new Date().getFullYear()),
-    CHUNK_COUNT: String(chunks.length),
-    PASSAGE_WORDS: String(words),
+function redirectPage(to, canonical) {
+  return `<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Redirection — Shengjie YU</title>
+<meta http-equiv="refresh" content="0; url=${to}">
+<link rel="canonical" href="${canonical}">
+</head>
+<body>
+<p>La version française du dossier se trouve désormais sur une seule page : <a href="${to}" hreflang="fr">${canonical}</a>.</p>
+</body>
+</html>
+`;
+}
+
+async function main() {
+  console.log(`building ${profileEn.person.name}'s dossier — one bilingual page\n`);
+
+  const year = String(new Date().getFullYear());
+
+  const specs = LANGUAGES.map((spec) => {
+    const chunks = buildChunks(spec.profile);
+    const words = chunks.reduce((n, chunk) => n + chunk.text.split(/\s+/).length, 0);
+    return { ...spec, chunks, words };
+  });
+
+  const varsFor = (spec) => ({
+    YEAR: year,
+    CHUNK_COUNT: String(spec.chunks.length),
+    PASSAGE_WORDS: String(spec.words),
     DEFAULT_MODEL: esc(DEFAULT_MODEL.short),
     DEFAULT_MODEL_MB: String(DEFAULT_MODEL.downloadMB),
     MODEL_COUNT: String(MODELS.length),
-    ASSET: asset,
-    // Both CVs sit next to their index, so these stay document-relative.
-    CV_HREF: "cv.html",
-    BACK_HREF: "index.html",
-    ALT_HREF: t.ALT_URL,
-    ALT_CV_HREF: t.ALT_CV_URL,
-    CV_URL: `${SITE}${lang === "en" ? "/cv.html" : "/fr/cv.html"}`,
-    CV_HREF_EN: `${SITE}/cv.html`,
-    CV_HREF_FR: `${SITE}/fr/cv.html`,
-    HREF_EN: `${SITE}/`,
-    HREF_FR: `${SITE}/fr/`,
-    PROFILE_FILE: profileFile,
-  };
-  for (const [key, value] of Object.entries(t)) {
-    if (typeof value === "string") tokens[key] = value;
-  }
+    PROFILE_FILE: spec.profileFile,
+    CV_HREF: spec.lang === "fr" ? "cv.html?lang=fr" : "cv.html",
+  });
 
-  const indexHtml = fill(await read("src/index.tpl.html"), tokens, `index:${lang}`)
-    .replace("<!--@HERO-->", renderHero(profile, lang, asset))
-    .replace("<!--@CHIPS-->", renderChips(profile))
-    .replace("<!--@DOSSIER-->", renderDossier(profile, lang));
-
-  const cvHtml = fill(await read("src/cv.tpl.html"), tokens, `cv:${lang}`).replace(
-    "<!--@CV-->",
-    renderPrintable(profile, lang),
+  const strings = Object.fromEntries(
+    specs.map((spec) => [spec.lang, collectStrings(spec, varsFor(spec))]),
   );
 
-  // Every chunk must point at a real element, otherwise the "evidence" jump
-  // silently does nothing.
-  const ids = new Set([...indexHtml.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
-  const missing = chunks.filter((chunk) => !ids.has(chunk.anchor));
-  if (missing.length) {
+  // EN and FR must expose exactly the same keys, so a string edited in one
+  // profile only fails the build instead of silently staying English.
+  const enKeys = Object.keys(strings.en).sort();
+  const frKeys = Object.keys(strings.fr).sort();
+  if (enKeys.join("\u0000") !== frKeys.join("\u0000")) {
+    const onlyEn = enKeys.filter((k) => !(k in strings.fr));
+    const onlyFr = frKeys.filter((k) => !(k in strings.en));
     throw new Error(
-      `${dir}index.html: chunk anchors missing:\n${missing.map((c) => `  ${c.id} → #${c.anchor}`).join("\n")}`,
+      `EN/FR string key mismatch\n  en only: ${onlyEn.join(", ") || "none"}\n  fr only: ${onlyFr.join(", ") || "none"}`,
     );
   }
 
-  const kbBody = `/* generated by tools/build.mjs — do not edit */\nwindow.KB = ${JSON.stringify(kb, null, 1)};\n`;
-  const dataBody = `${JSON.stringify(kb, null, 2)}\n`;
+  const [enSpec] = specs;
+
+  // The page ships with the English copy inline; French is applied at runtime
+  // by assets/i18n.js from the generated dictionary.
+  const tokens = {
+    TITLE: esc(profileEn.site.title),
+    DESCRIPTION: esc(profileEn.site.description),
+    URL: `${SITE}/`,
+    LANG: "en",
+    LOCATION: esc(profileEn.person.location),
+    YEAR: year,
+    CHUNK_COUNT: String(enSpec.chunks.length),
+    PASSAGE_WORDS: String(enSpec.words),
+    DEFAULT_MODEL: esc(DEFAULT_MODEL.short),
+    DEFAULT_MODEL_MB: String(DEFAULT_MODEL.downloadMB),
+    MODEL_COUNT: String(MODELS.length),
+    ASSET: "",
+    CV_HREF: "cv.html",
+    BACK_HREF: "index.html",
+    PROFILE_FILE: enSpec.profileFile,
+    HREF_EN: `${SITE}/`,
+    HREF_FR: `${SITE}/?lang=fr`,
+    LANG_BOOTSTRAP: langBootstrap("", true),
+  };
+  for (const [key, value] of Object.entries(ui.en)) {
+    if (typeof value === "string") tokens[key] = value;
+  }
+
+  const cvTokens = {
+    ...tokens,
+    CV_URL: `${SITE}/cv.html`,
+    CV_HREF_EN: `${SITE}/cv.html`,
+    CV_HREF_FR: `${SITE}/cv.html?lang=fr`,
+    LANG_BOOTSTRAP: langBootstrap("", false),
+  };
+
+  const indexHtml = fill(await read("src/index.tpl.html"), tokens, "index")
+    .replace("<!--@HERO-->", () => renderHero(profileEn, "en", ""))
+    .replace("<!--@CHIPS-->", () => renderChips(profileEn))
+    .replace("<!--@DOSSIER-->", () => renderDossier(profileEn, "en"));
+
+  const cvHtml = fill(await read("src/cv.tpl.html"), cvTokens, "cv").replace(
+    "<!--@CV-->",
+    () => renderPrintable(profileEn, "en"),
+  );
+
+  // Only the keys actually referenced by the two pages go into the dictionary.
+  const used = new Set();
+  for (const body of [indexHtml, cvHtml]) {
+    for (const m of body.matchAll(/data-i18n(?:-[a-z-]+)?="([^"]+)"/g)) used.add(m[1]);
+  }
+  const missingKeys = [...used].filter((key) => typeof strings.fr[key] !== "string");
+  if (missingKeys.length) {
+    throw new Error(`data-i18n keys missing from the FR strings: ${missingKeys.join(", ")}`);
+  }
+  const frDict = {};
+  for (const key of [...used].sort()) frDict[key] = strings.fr[key];
+  const i18nBody = `/* generated by tools/build.mjs — do not edit */\nwindow.I18N = {\n  fr: ${JSON.stringify(frDict, null, 1)}\n};\n`;
+
+  // Every chunk must point at a real element, otherwise the "evidence" jump
+  // silently does nothing. Ids are language-independent, so one check on the
+  // single page covers both corpora.
+  const ids = new Set([...indexHtml.matchAll(/id="([^"]+)"/g)].map((m) => m[1]));
+  for (const spec of specs) {
+    const missingAnchors = spec.chunks.filter((chunk) => !ids.has(chunk.anchor));
+    if (missingAnchors.length) {
+      throw new Error(
+        `${spec.lang}: chunk anchors missing:\n${missingAnchors.map((c) => `  ${c.id} → #${c.anchor}`).join("\n")}`,
+      );
+    }
+  }
+
+  const outputs = {
+    "index.html": indexHtml,
+    "cv.html": cvHtml,
+    "assets/i18n.fr.js": i18nBody,
+    "fr/index.html": redirectPage("../?lang=fr", `${SITE}/?lang=fr`),
+    "fr/cv.html": redirectPage("../cv.html?lang=fr", `${SITE}/cv.html?lang=fr`),
+  };
+  for (const spec of specs) {
+    const kb = buildKb(spec);
+    outputs[`assets/kb.${spec.lang}.js`] = kb.jsBody;
+    outputs[`data/kb.${spec.lang}.json`] = kb.jsonBody;
+  }
 
   // Generated output must never contain the contact details as text: they are
   // drawn as canvas images from the base64 payload in assets/contact-data.js.
   const emailPattern = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
-  for (const [name, body] of Object.entries({
-    [`${dir}index.html`]: indexHtml,
-    [`${dir}cv.html`]: cvHtml,
-    [`assets/kb.${lang}.js`]: kbBody,
-    [`data/kb.${lang}.json`]: dataBody,
-  })) {
+  for (const [name, body] of Object.entries(outputs)) {
     const hit = body.match(emailPattern);
     if (hit) throw new Error(`${name} leaks the email address as text (${hit[0]}).`);
-    if (body.includes(profile.person.phone)) throw new Error(`${name} leaks the phone number as text.`);
+    if (body.includes(profileEn.person.phone)) throw new Error(`${name} leaks the phone number as text.`);
   }
 
-  await write(`${dir}index.html`, indexHtml);
-  await write(`${dir}cv.html`, cvHtml);
-  await write(`assets/kb.${lang}.js`, kbBody);
-  await write(`data/kb.${lang}.json`, dataBody);
-
-  return { lang, label, chunks: chunks.length, words };
-}
-
-async function main() {
-  console.log(`building ${profileEn.person.name}'s dossier — EN + FR\n`);
-
-  const results = [];
-  for (const spec of LANGUAGES) results.push(await buildLanguage(spec));
+  for (const [name, body] of Object.entries(outputs)) await write(name, body);
 
   const encode = (value) => Buffer.from(value, "utf8").toString("base64");
   const contactPayload = `/* generated by tools/build.mjs — base64 so harvesters cannot read the address */\nwindow.CONTACT = ${JSON.stringify(
@@ -528,12 +730,12 @@ async function main() {
   await rm(path.join(ROOT, "assets/kb.js"), { force: true });
   await rm(path.join(ROOT, "data/kb.json"), { force: true });
 
-  for (const result of results) {
+  for (const spec of specs) {
     console.log(
-      `\n  ${result.label}: ${result.chunks} passages, ${result.words} words (${(result.words / result.chunks).toFixed(0)} avg)`,
+      `\n  ${spec.label}: ${spec.chunks.length} passages, ${spec.words} words (${(spec.words / spec.chunks.length).toFixed(0)} avg)`,
     );
   }
-  console.log(`  anchors verified per language`);
+  console.log(`  ${used.size} i18n keys · anchors verified per language`);
   console.log(`  contact details verified absent from HTML/JS text (image payload only)`);
   console.log(`  done\n`);
 }
@@ -549,16 +751,16 @@ function renderPrintable(profile, lang) {
       (role) => `
         <section class="entry">
           <div class="entry__head">
-            <h3>${esc(role.company)}<span class="entry__place"> — ${esc(role.place)}</span></h3>
-            <span class="entry__period">${esc(role.period)}</span>
+            <h3>${esc(role.company)}<span class="entry__place"> — <span data-i18n="role.${esc(role.id)}.place">${esc(role.place)}</span></span></h3>
+            <span class="entry__period" data-i18n="role.${esc(role.id)}.period">${esc(role.period)}</span>
           </div>
-          <p class="entry__title">${esc(role.title)}</p>
+          <p class="entry__title" data-i18n="role.${esc(role.id)}.title">${esc(role.title)}</p>
 ${role.projects
   .map(
     (project) => `          <div class="project">
-            <p class="project__title">${esc(project.title)}</p>
+            <p class="project__title" data-i18n="project.${esc(role.id)}.${esc(project.id)}.title">${esc(project.title)}</p>
             <ul>
-${project.bullets.map((bullet) => `              <li>${esc(bullet)}</li>`).join("\n")}
+${project.bullets.map((bullet, i) => `              <li data-i18n="project.${esc(role.id)}.${esc(project.id)}.bullet.${i}">${esc(bullet)}</li>`).join("\n")}
             </ul>
             <p class="project__tech">${project.tech.map((t) => esc(t)).join(" · ")}</p>
           </div>`,
@@ -572,8 +774,8 @@ ${project.bullets.map((bullet) => `              <li>${esc(bullet)}</li>`).join(
     .map(
       (entry) => `
         <div class="cv-edu">
-          <p class="cv-edu__school">${esc(entry.school)}, ${esc(entry.place)}<span>${esc(entry.period)}</span></p>
-          <p class="cv-edu__detail">${esc(entry.degree)} — ${esc(entry.detail)}</p>
+          <p class="cv-edu__school"><span data-i18n="cv.edu.${esc(entry.id)}.school">${esc(entry.school)}, ${esc(entry.place)}</span><span data-i18n="edu.${esc(entry.id)}.period">${esc(entry.period)}</span></p>
+          <p class="cv-edu__detail" data-i18n="cv.edu.${esc(entry.id)}.detail">${esc(entry.degree)} — ${esc(entry.detail)}</p>
         </div>`,
     )
     .join("\n");
@@ -582,11 +784,11 @@ ${project.bullets.map((bullet) => `              <li>${esc(bullet)}</li>`).join(
       <header class="cv-header">
         <div class="cv-header__main">
           <h1>${esc(person.name)}</h1>
-          <p class="cv-header__role">${esc(person.role)} — ${esc(person.focus)} · ${esc(person.discipline)}</p>
+          <p class="cv-header__role" data-i18n="cv.header.role">${esc(person.role)} — ${esc(person.focus)} · ${esc(person.discipline)}</p>
           <p class="cv-header__contact">
             <span>${esc(person.location)}</span>
-            <span class="cv-contact"><button class="contact-reveal" type="button" data-contact="phone" aria-label="${esc(t.CONTACT_PHONE_ARIA)}"><span class="contact-fallback">${esc(t.CONTACT_FALLBACK_PHONE)}</span></button></span>
-            <span class="cv-contact"><button class="contact-reveal" type="button" data-contact="email" aria-label="${esc(t.CONTACT_EMAIL_ARIA)}"><span class="contact-fallback">${esc(t.CONTACT_FALLBACK_EMAIL)}</span></button></span>
+            <span class="cv-contact"><button class="contact-reveal" type="button" data-contact="phone" aria-label="${esc(t.CONTACT_PHONE_ARIA)}" data-i18n-aria-label="CONTACT_PHONE_ARIA"><span class="contact-fallback" data-i18n="CONTACT_FALLBACK_PHONE">${esc(t.CONTACT_FALLBACK_PHONE)}</span></button></span>
+            <span class="cv-contact"><button class="contact-reveal" type="button" data-contact="email" aria-label="${esc(t.CONTACT_EMAIL_ARIA)}" data-i18n-aria-label="CONTACT_EMAIL_ARIA"><span class="contact-fallback" data-i18n="CONTACT_FALLBACK_EMAIL">${esc(t.CONTACT_FALLBACK_EMAIL)}</span></button></span>
             <a href="${esc(person.links[0].href)}">${esc(person.links[0].handle)}</a>
             <a href="${esc(person.links[1].href)}">${esc(person.links[1].handle)}</a>
           </p>
@@ -595,22 +797,22 @@ ${project.bullets.map((bullet) => `              <li>${esc(bullet)}</li>`).join(
 
       <div class="cv-body">
         <section class="cv-section">
-          <h2>${esc(t.CV_SUMMARY)}</h2>
-          <p class="cv-summary">${esc(summary)}</p>
+          <h2 data-i18n="CV_SUMMARY">${esc(t.CV_SUMMARY)}</h2>
+          <p class="cv-summary" data-i18n="summary">${esc(summary)}</p>
         </section>
 
         <section class="cv-section">
-          <h2>${esc(t.CV_EXPERIENCE)}</h2>
+          <h2 data-i18n="CV_EXPERIENCE">${esc(t.CV_EXPERIENCE)}</h2>
           <div class="entries">${experienceHtml}
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>${esc(t.CV_SKILLS)}</h2>
+          <h2 data-i18n="CV_SKILLS">${esc(t.CV_SKILLS)}</h2>
           <dl class="cv-skills">
 ${skills
   .map(
-    (group) => `            <div><dt>${esc(group.group)}</dt><dd>${group.items.map((item) => `${esc(item.name)} <span class="lvl">${esc(levels(lang, item.level, item.usedUntil).label)}</span>`).join(", ")}</dd></div>`,
+    (group, gi) => `            <div><dt data-i18n="skillgroup.${gi}">${esc(group.group)}</dt><dd data-i18n-html="cv.skills.${gi}">${group.items.map((item) => `${esc(item.name)} <span class="lvl">${esc(levels(lang, item.level, item.usedUntil).label)}</span>`).join(", ")}</dd></div>`,
   )
   .join("\n")}
           </dl>
@@ -618,22 +820,22 @@ ${skills
 
         <section class="cv-section cv-section--two">
           <div>
-            <h2>${esc(t.CV_EDUCATION)}</h2>
+            <h2 data-i18n="CV_EDUCATION">${esc(t.CV_EDUCATION)}</h2>
             <div class="cv-edus">${educationHtml}
             </div>
           </div>
           <div>
-            <h2>${esc(t.CV_LANGUAGES)}</h2>
+            <h2 data-i18n="CV_LANGUAGES">${esc(t.CV_LANGUAGES)}</h2>
             <ul class="cv-langs">
-${languages.map((language) => `              <li><span>${esc(language.name)}</span><span class="lvl">${esc(language.level)}</span></li>`).join("\n")}
+${languages.map((language, i) => `              <li><span>${esc(language.name)}</span><span class="lvl" data-i18n="language.${i}.level">${esc(language.level)}</span></li>`).join("\n")}
             </ul>
           </div>
         </section>
       </div>
 
       <footer class="cv-footer">
-        <span>${esc(t.CV_INTERACTIVE)} ${esc(profile.site.url)}</span>
-        <span class="cv-footer__hint">${esc(t.CV_PRINT_HINT)}</span>
+        <span data-i18n="cv.footer.interactive">${esc(t.CV_INTERACTIVE)} ${esc(profile.site.url)}</span>
+        <span class="cv-footer__hint" data-i18n="CV_PRINT_HINT">${esc(t.CV_PRINT_HINT)}</span>
       </footer>`;
 }
 

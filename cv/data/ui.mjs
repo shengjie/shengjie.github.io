@@ -30,11 +30,8 @@ export const ui = {
     NAV_EXPERIENCE: "Experience",
     NAV_CONTACT: "Contact",
     NAV_CV: "CV",
-    ALT_HREFLANG: "fr",
     ALT_LABEL: "FR",
     ALT_TITLE: "Version française",
-    ALT_URL: "fr/index.html",
-    ALT_CV_URL: "fr/cv.html",
     OG_LOCALE: "en_GB",
     OG_ALT_LOCALE: "fr_FR",
 
@@ -232,11 +229,8 @@ export const ui = {
     NAV_EXPERIENCE: "Expérience",
     NAV_CONTACT: "Contact",
     NAV_CV: "CV",
-    ALT_HREFLANG: "en",
     ALT_LABEL: "EN",
     ALT_TITLE: "English version",
-    ALT_URL: "../index.html",
-    ALT_CV_URL: "../cv.html",
     OG_LOCALE: "fr_FR",
     OG_ALT_LOCALE: "en_GB",
 

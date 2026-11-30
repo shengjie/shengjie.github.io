@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="{{LANG}}">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}}</title>
-<meta name="description" content="{{DESCRIPTION}}">
+<title data-i18n="TITLE">{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}" data-i18n-content="DESCRIPTION">
 <meta name="author" content="Shengjie YU">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f7f4ee">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="{{TITLE}}">
-<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:title" content="{{TITLE}}" data-i18n-content="TITLE">
+<meta property="og:description" content="{{DESCRIPTION}}" data-i18n-content="DESCRIPTION">
 <meta property="og:url" content="{{URL}}">
-<meta property="og:locale" content="{{OG_LOCALE}}">
-<meta property="og:locale:alternate" content="{{OG_ALT_LOCALE}}">
+<meta property="og:locale" content="en_GB" data-i18n-content="OG_LOCALE">
+<meta property="og:locale:alternate" content="fr_FR" data-i18n-content="OG_ALT_LOCALE">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="{{URL}}">
 <link rel="alternate" hreflang="en" href="{{HREF_EN}}">
@@ -27,17 +27,17 @@
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
-<a class="skip" href="#console">{{SKIP}}</a>
+<a class="skip" href="#console" data-i18n="SKIP">{{SKIP}}</a>
 
 <header class="top">
   <a class="top__mark" href="#top"><span class="top__initials">SY</span><span class="top__name">Shengjie YU</span></a>
-  <nav class="top__nav" aria-label="{{NAV_ARIA}}">
-    <a href="#console">{{NAV_CHAT}}</a>
-    <a href="#how">{{NAV_HOW}}</a>
-    <a href="#experience">{{NAV_EXPERIENCE}}</a>
-    <a href="#contact">{{NAV_CONTACT}}</a>
+  <nav class="top__nav" aria-label="{{NAV_ARIA}}" data-i18n-aria-label="NAV_ARIA">
+    <a href="#console" data-i18n="NAV_CHAT">{{NAV_CHAT}}</a>
+    <a href="#how" data-i18n="NAV_HOW">{{NAV_HOW}}</a>
+    <a href="#experience" data-i18n="NAV_EXPERIENCE">{{NAV_EXPERIENCE}}</a>
+    <a href="#contact" data-i18n="NAV_CONTACT">{{NAV_CONTACT}}</a>
     <a class="top__cv" href="{{CV_HREF}}">{{NAV_CV}}</a>
-    <a class="top__lang" href="{{ALT_HREF}}" hreflang="{{ALT_HREFLANG}}" title="{{ALT_TITLE}}" aria-label="{{ALT_TITLE}}">{{ALT_LABEL}}</a>
+    <a class="top__lang" data-lang-toggle href="?lang=fr" hreflang="fr" title="{{ALT_TITLE}}" aria-label="{{ALT_TITLE}}" data-i18n="ALT_LABEL" data-i18n-title="ALT_TITLE" data-i18n-aria-label="ALT_TITLE">{{ALT_LABEL}}</a>
   </nav>
 </header>
 
@@ -47,49 +47,49 @@
   <section class="console-section" id="console" aria-labelledby="console-h">
     <div class="section-head">
       <span class="section-num">01</span>
-      <h2 id="console-h">{{CONSOLE_H}}</h2>
-      <p class="section-note">{{CONSOLE_NOTE}}</p>
+      <h2 id="console-h" data-i18n="CONSOLE_H">{{CONSOLE_H}}</h2>
+      <p class="section-note" data-i18n="CONSOLE_NOTE">{{CONSOLE_NOTE}}</p>
     </div>
 
     <div class="console" id="console-app" data-state="idle">
       <div class="console__bar">
-        <span class="console__id"><span class="led" id="status-led" aria-hidden="true"></span>{{CONSOLE_BRAND}}<span class="console__sub">S-089</span></span>
-        <span class="console__status" id="engine-status" data-tone="idle">{{CONSOLE_STATUS_IDLE}}</span>
-        <button class="btn btn--ghost btn--small" type="button" id="model-open" aria-haspopup="dialog">{{MODEL_BTN}}</button>
+        <span class="console__id"><span class="led" id="status-led" aria-hidden="true"></span><span data-i18n="CONSOLE_BRAND">{{CONSOLE_BRAND}}</span><span class="console__sub">S-089</span></span>
+        <span class="console__status" id="engine-status" data-tone="idle" data-i18n="CONSOLE_STATUS_IDLE">{{CONSOLE_STATUS_IDLE}}</span>
+        <button class="btn btn--ghost btn--small" type="button" id="model-open" aria-haspopup="dialog" data-i18n="MODEL_BTN">{{MODEL_BTN}}</button>
       </div>
 
       <div class="progress" id="progress" hidden>
-        <div class="progress__track" role="progressbar" aria-label="{{PROGRESS_ARIA}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress__track" role="progressbar" aria-label="{{PROGRESS_ARIA}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar" data-i18n-aria-label="PROGRESS_ARIA">
           <span class="progress__fill" id="progress-fill"></span>
         </div>
-        <div class="progress__row"><span id="progress-text">{{PROGRESS_START}}</span><span id="progress-pct"></span></div>
+        <div class="progress__row"><span id="progress-text" data-i18n="PROGRESS_START">{{PROGRESS_START}}</span><span id="progress-pct"></span></div>
       </div>
 
-      <p class="console__warn" id="env-warning" hidden></p>
+      <p class="console__warn" id="env-warning" hidden data-i18n-html="ENV_WARNING">{{ENV_WARNING}}</p>
 
       <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions text"></div>
 
       <div class="starter" id="starter">
-        <p class="starter__line">{{STARTER_LINE}}</p>
+        <p class="starter__line" data-i18n="STARTER_LINE">{{STARTER_LINE}}</p>
         <div class="chips" id="chips">
 <!--@CHIPS-->
         </div>
-        <p class="starter__hint">{{STARTER_HINT}}</p>
+        <p class="starter__hint" data-i18n-html="STARTER_HINT">{{STARTER_HINT}}</p>
       </div>
 
       <form class="composer" id="chat-form" autocomplete="off">
-        <label class="sr-only" for="chat-input">{{COMPOSER_LABEL}}</label>
-        <textarea class="composer__input" id="chat-input" rows="1" placeholder="{{COMPOSER_PLACEHOLDER}}" enterkeyhint="send" spellcheck="false"></textarea>
+        <label class="sr-only" for="chat-input" data-i18n="COMPOSER_LABEL">{{COMPOSER_LABEL}}</label>
+        <textarea class="composer__input" id="chat-input" rows="1" placeholder="{{COMPOSER_PLACEHOLDER}}" enterkeyhint="send" spellcheck="false" data-i18n-placeholder="COMPOSER_PLACEHOLDER"></textarea>
         <div class="composer__actions">
-          <button class="btn btn--ghost btn--icon" type="button" id="btn-clear" title="{{BTN_CLEAR}}" aria-label="{{BTN_CLEAR}}">↺</button>
-          <button class="btn btn--signal" type="submit" id="btn-send">{{BTN_SEND}}</button>
-          <button class="btn btn--stop" type="button" id="btn-stop" hidden>{{BTN_STOP}}</button>
+          <button class="btn btn--ghost btn--icon" type="button" id="btn-clear" title="{{BTN_CLEAR}}" aria-label="{{BTN_CLEAR}}" data-i18n-title="BTN_CLEAR" data-i18n-aria-label="BTN_CLEAR">↺</button>
+          <button class="btn btn--signal" type="submit" id="btn-send" data-i18n="BTN_SEND">{{BTN_SEND}}</button>
+          <button class="btn btn--stop" type="button" id="btn-stop" hidden data-i18n="BTN_STOP">{{BTN_STOP}}</button>
         </div>
       </form>
 
       <p class="console__foot">
-        <span id="foot-note">{{FOOT_NOTE}}</span>
-        <span class="console__foot-right"><a href="#how">{{FOOT_HOW}}</a></span>
+        <span id="foot-note" data-i18n="FOOT_NOTE">{{FOOT_NOTE}}</span>
+        <span class="console__foot-right"><a href="#how" data-i18n="FOOT_HOW">{{FOOT_HOW}}</a></span>
       </p>
     </div>
   </section>
@@ -97,37 +97,37 @@
   <section class="how" id="how" aria-labelledby="how-h">
     <div class="section-head">
       <span class="section-num">02</span>
-      <h2 id="how-h">{{HOW_H}}</h2>
-      <p class="section-note">{{HOW_NOTE}}</p>
+      <h2 id="how-h" data-i18n="HOW_H">{{HOW_H}}</h2>
+      <p class="section-note" data-i18n="HOW_NOTE">{{HOW_NOTE}}</p>
     </div>
 
     <ol class="steps">
       <li class="step">
         <span class="step__num">01</span>
-        <h3 class="step__title">{{STEP1_TITLE}}</h3>
-        <p>{{STEP1_TEXT}}</p>
-        <p class="step__meta">{{STEP1_META}}</p>
+        <h3 class="step__title" data-i18n="STEP1_TITLE">{{STEP1_TITLE}}</h3>
+        <p data-i18n="STEP1_TEXT">{{STEP1_TEXT}}</p>
+        <p class="step__meta" data-i18n="STEP1_META">{{STEP1_META}}</p>
       </li>
       <li class="step">
         <span class="step__num">02</span>
-        <h3 class="step__title">{{STEP2_TITLE}}</h3>
-        <p>{{STEP2_TEXT}}</p>
-        <p class="step__meta">{{STEP2_META}}</p>
+        <h3 class="step__title" data-i18n="STEP2_TITLE">{{STEP2_TITLE}}</h3>
+        <p data-i18n="STEP2_TEXT">{{STEP2_TEXT}}</p>
+        <p class="step__meta" data-i18n="STEP2_META">{{STEP2_META}}</p>
       </li>
       <li class="step">
         <span class="step__num">03</span>
-        <h3 class="step__title">{{STEP3_TITLE}}</h3>
-        <p>{{STEP3_TEXT}}</p>
-        <p class="step__meta">{{STEP3_META}}</p>
+        <h3 class="step__title" data-i18n="STEP3_TITLE">{{STEP3_TITLE}}</h3>
+        <p data-i18n-html="STEP3_TEXT">{{STEP3_TEXT}}</p>
+        <p class="step__meta" data-i18n="STEP3_META">{{STEP3_META}}</p>
       </li>
     </ol>
 
     <div class="audit">
-      <h3 class="audit__title">{{AUDIT_TITLE}}</h3>
-      <p>{{AUDIT_TEXT}}</p>
+      <h3 class="audit__title" data-i18n="AUDIT_TITLE">{{AUDIT_TITLE}}</h3>
+      <p data-i18n-html="AUDIT_TEXT">{{AUDIT_TEXT}}</p>
       <p class="audit__privacy">
         <span class="privacy-mark" aria-hidden="true">✓</span>
-        {{AUDIT_PRIVACY}}
+        <span data-i18n="AUDIT_PRIVACY">{{AUDIT_PRIVACY}}</span>
       </p>
     </div>
   </section>
@@ -135,8 +135,8 @@
   <section class="dossier-section" aria-labelledby="dossier-h">
     <div class="section-head">
       <span class="section-num">03</span>
-      <h2 id="dossier-h">{{DOSSIER_H}}</h2>
-      <p class="section-note">{{DOSSIER_NOTE}}</p>
+      <h2 id="dossier-h" data-i18n="DOSSIER_H">{{DOSSIER_H}}</h2>
+      <p class="section-note" data-i18n-html="DOSSIER_NOTE">{{DOSSIER_NOTE}}</p>
     </div>
     <div class="dossier">
 <!--@DOSSIER-->
@@ -145,35 +145,39 @@
 </main>
 
 <footer class="foot">
-  <p class="foot__line"><span>© {{YEAR}} Shengjie YU</span><span class="foot__sep">·</span><span>{{LOCATION}}</span><span class="foot__sep">·</span><a href="#contact">{{NAV_CONTACT}}</a></p>
-  <p class="foot__meta">{{FOOT_META}}</p>
+  <p class="foot__line"><span>© {{YEAR}} Shengjie YU</span><span class="foot__sep">·</span><span>{{LOCATION}}</span><span class="foot__sep">·</span><a href="#contact" data-i18n="NAV_CONTACT">{{NAV_CONTACT}}</a></p>
+  <p class="foot__meta" data-i18n-html="FOOT_META">{{FOOT_META}}</p>
 </footer>
 
 <dialog class="dialog" id="model-dialog" aria-labelledby="model-h">
   <div class="dialog__inner">
     <header class="dialog__head">
       <div>
-        <h2 class="dialog__title" id="model-h">{{DIALOG_H}}</h2>
-        <p class="dialog__lead">{{DIALOG_LEAD}}</p>
+        <h2 class="dialog__title" id="model-h" data-i18n="DIALOG_H">{{DIALOG_H}}</h2>
+        <p class="dialog__lead" data-i18n="DIALOG_LEAD">{{DIALOG_LEAD}}</p>
       </div>
-      <button class="dialog__close" type="button" id="model-close" aria-label="{{DIALOG_CLOSE}}">✕</button>
+      <button class="dialog__close" type="button" id="model-close" aria-label="{{DIALOG_CLOSE}}" data-i18n-aria-label="DIALOG_CLOSE">✕</button>
     </header>
     <p class="gpu-note" id="gpu-note"></p>
     <ul class="model-list" id="model-list"></ul>
     <footer class="dialog__foot">
-      <button class="btn btn--ghost btn--small" type="button" id="model-forget" hidden>{{DIALOG_FORGET}}</button>
+      <button class="btn btn--ghost btn--small" type="button" id="model-forget" hidden data-i18n="DIALOG_FORGET">{{DIALOG_FORGET}}</button>
       <span class="dialog__hint" id="model-hint"></span>
     </footer>
   </div>
 </dialog>
 
 <noscript>
-  <p class="noscript">{{NOSCRIPT}}</p>
+  <p class="noscript" data-i18n-html="NOSCRIPT">{{NOSCRIPT}}</p>
 </noscript>
 
+<!-- Language bootstrap: resolves ?lang= → localStorage → navigator, then
+     document.writes the matching knowledge base so the module below finds it. -->
+<script>{{LANG_BOOTSTRAP}}</script>
+<script src="{{ASSET}}assets/i18n.fr.js"></script>
+<script src="{{ASSET}}assets/i18n.js"></script>
 <script src="{{ASSET}}assets/contact-data.js"></script>
 <script src="{{ASSET}}assets/contact.js"></script>
-<script src="{{ASSET}}assets/kb.{{LANG}}.js"></script>
 <script type="module" src="{{ASSET}}assets/site.js"></script>
 </body>
 </html>

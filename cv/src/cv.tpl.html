@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{CV_DOC_TITLE}}</title>
-<meta name="description" content="{{DESCRIPTION}}">
+<title data-i18n="CV_DOC_TITLE">{{CV_DOC_TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}" data-i18n-content="DESCRIPTION">
 <meta name="color-scheme" content="light">
-<meta property="og:title" content="{{CV_DOC_TITLE}}">
-<meta property="og:locale" content="{{OG_LOCALE}}">
-<meta property="og:locale:alternate" content="{{OG_ALT_LOCALE}}">
+<meta property="og:title" content="{{CV_DOC_TITLE}}" data-i18n-content="CV_DOC_TITLE">
+<meta property="og:locale" content="en_GB" data-i18n-content="OG_LOCALE">
+<meta property="og:locale:alternate" content="fr_FR" data-i18n-content="OG_ALT_LOCALE">
 <link rel="canonical" href="{{CV_URL}}">
 <link rel="alternate" hreflang="en" href="{{CV_HREF_EN}}">
 <link rel="alternate" hreflang="fr" href="{{CV_HREF_FR}}">
@@ -234,8 +234,8 @@
 <div class="screen-bar">
   <a href="{{BACK_HREF}}">{{CV_BACK}}</a>
   <div class="screen-bar__actions">
-    <a class="screen-bar__lang" href="{{ALT_CV_HREF}}" hreflang="{{ALT_HREFLANG}}" title="{{ALT_TITLE}}">{{ALT_LABEL}}</a>
-    <button type="button" id="print-btn">{{CV_PRINT}}</button>
+    <a class="screen-bar__lang" data-lang-toggle href="?lang=fr" hreflang="fr" title="{{ALT_TITLE}}" data-i18n="ALT_LABEL" data-i18n-title="ALT_TITLE">{{ALT_LABEL}}</a>
+    <button type="button" id="print-btn" data-i18n="CV_PRINT">{{CV_PRINT}}</button>
   </div>
 </div>
 
@@ -243,6 +243,10 @@
 <!--@CV-->
 </main>
 
+<!-- Language bootstrap (no knowledge base on the printable CV). -->
+<script>{{LANG_BOOTSTRAP}}</script>
+<script src="{{ASSET}}assets/i18n.fr.js"></script>
+<script src="{{ASSET}}assets/i18n.js"></script>
 <script src="{{ASSET}}assets/contact-data.js"></script>
 <script src="{{ASSET}}assets/contact.js"></script>
 <script>
