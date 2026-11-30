@@ -387,7 +387,8 @@ function fill(template, tokens, label) {
   return out;
 }
 
-const SITE = "https://shengjie.github.io";
+// The dossier now lives under /cv/ so the repository root can host the hub page.
+const SITE = "https://shengjie.github.io/cv";
 
 const LANGUAGES = [
   {

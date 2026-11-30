@@ -22,7 +22,7 @@ export const profile = {
     title: "Shengjie YU — Senior Backend Engineer, Trust & Safety",
     description:
       "Shengjie YU — Senior Backend Engineer building APIs and platforms in Python. The Trust & Safety decision platform at Dailymotion. Ask the dossier anything: a small language model runs in your browser.",
-    url: "https://shengjie.github.io/",
+    url: "https://shengjie.github.io/cv/",
   },
 
   person: {
