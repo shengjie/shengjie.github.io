@@ -348,6 +348,7 @@ a { color: inherit; }
 .spoke--cv { --spoke-tone: #e07a51; }
 .spoke--blog { --spoke-tone: #e5ad5b; }
 .spoke--repo { --spoke-tone: #4bc09a; }
+.spoke--pins { --spoke-tone: #9a8ce8; }
 
 .spoke.is-hot {
   stroke: var(--spoke-tone);
@@ -521,6 +522,16 @@ a { color: inherit; }
   --from-x: 0px;
   --from-y: calc(var(--stage) * 0.39);
   animation-delay: 0.32s;
+}
+.sat--pins {
+  left: 17%;
+  top: 30%;
+  --tone: #4a3f8f;
+  --tone-lit: #9a8ce8;
+  --tone-glow: rgba(140, 122, 224, 0.2);
+  --from-x: calc(var(--stage) * 0.33);
+  --from-y: calc(var(--stage) * 0.2);
+  animation-delay: 0.42s;
 }
 
 .sat__disc {
